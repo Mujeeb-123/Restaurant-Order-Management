@@ -1,0 +1,201 @@
+/* Navbar */
+
+.navbar{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 60px;
+
+    background:white;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+
+}
+
+/* Logo */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#ff6b35;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.logo:hover{
+
+    transform:scale(1.05);
+}
+
+/* Navigation */
+
+.navbar ul{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:35px;
+
+    list-style:none;
+
+}
+
+/* Links */
+
+.navbar a{
+
+    color:#333;
+
+    text-decoration:none;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+/* Hover */
+
+.navbar a:hover{
+
+    color:#ff6b35;
+
+}
+
+/* Underline Animation */
+
+.navbar a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-6px;
+
+    width:0;
+
+    height:3px;
+
+    background:#ff6b35;
+
+    transition:.3s;
+
+}
+
+.navbar a:hover::after{
+
+    width:100%;
+
+}
+
+/* Active Link */
+
+.navbar a.active{
+
+    color:#ff6b35;
+
+}
+
+.navbar a.active::after{
+
+    width:100%;
+
+}
+
+/* Cart */
+
+.cart-link{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+/* Badge */
+
+.cart-badge{
+
+    position:absolute;
+
+    top:-10px;
+
+    right:-12px;
+
+    background:#ff3b30;
+
+    color:white;
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+
+        padding:20px;
+
+    }
+
+    .navbar ul{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:18px;
+
+    }
+
+}

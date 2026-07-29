@@ -1,0 +1,60 @@
+.success-page{
+
+    width:60%;
+    margin:80px auto;
+
+    text-align:center;
+
+    background:white;
+
+    padding:50px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+
+}
+
+.success-page h1{
+
+    color:green;
+
+    margin-bottom:20px;
+
+}
+
+.success-page h2{
+
+    color:#ff6b35;
+
+    margin-bottom:25px;
+
+}
+
+.success-page p{
+
+    font-size:18px;
+
+    margin:15px 0;
+
+}
+
+.success-page button{
+
+    margin-top:30px;
+
+    background:#ff6b35;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+}

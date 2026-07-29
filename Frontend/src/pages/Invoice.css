@@ -1,0 +1,81 @@
+.invoice-page {
+    width: 70%;
+    max-width: 800px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    font-family: Arial, sans-serif;
+}
+
+.invoice-page h1 {
+    text-align: center;
+    color: #ff6b35;
+    margin-bottom: 5px;
+}
+
+.invoice-page h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.invoice-page p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.invoice-page hr {
+    margin: 20px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+.invoice-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.invoice-item span {
+    flex: 1;
+    text-align: center;
+}
+
+.invoice-item span:first-child {
+    text-align: left;
+}
+
+.invoice-item span:last-child {
+    text-align: right;
+    font-weight: bold;
+}
+
+.invoice-page h3 {
+    margin-bottom: 15px;
+}
+
+.invoice-page h2:last-of-type {
+    text-align: right;
+    color: #28a745;
+    margin-top: 20px;
+}
+
+.invoice-page button {
+    display: block;
+    margin: 30px auto 0;
+    background-color: #ff6b35;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.invoice-page button:hover {
+    background-color: #e85d2a;
+}

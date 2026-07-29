@@ -1,0 +1,91 @@
+/* Menu Page */
+
+.menu-page {
+    padding: 30px;
+}
+
+.menu-page h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Search Box */
+
+.search-box {
+    display: block;
+    width: 350px;
+    max-width: 90%;
+    margin: 0 auto 25px;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box:focus {
+    border-color: #ff6b35;
+    box-shadow: 0 0 8px rgba(255, 107, 53, 0.3);
+}
+
+/* Category Buttons */
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.category-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #f2f2f2;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-buttons button:hover {
+    background-color: #ff6b35;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.category-buttons button:active {
+    transform: scale(0.95);
+}
+
+/* Food Cards */
+
+.food-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.category-buttons .active {
+    background-color: #ff6b35;
+    color: white;
+    font-weight: bold;
+}
+
+.sort-select {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+}
+
+.sort-select:focus {
+    border-color: #ff6b35;
+}

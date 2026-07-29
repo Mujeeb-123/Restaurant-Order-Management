@@ -1,0 +1,17 @@
+.featured-foods {
+    padding: 60px 8%;
+    background-color: #f9f9f9;
+}
+
+.featured-foods h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}

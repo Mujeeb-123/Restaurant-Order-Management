@@ -1,0 +1,119 @@
+.orders-page{
+    max-width:1300px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.orders-page h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#222;
+    font-size:36px;
+}
+
+.search-order{
+    width:100%;
+    max-width:450px;
+    display:block;
+    margin:0 auto 30px;
+    padding:12px 15px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+}
+
+.search-order:focus{
+    border-color:#ff6b35;
+    box-shadow:0 0 8px rgba(255,107,53,.25);
+}
+
+.orders-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.orders-table thead{
+    background:#ff6b35;
+    color:white;
+}
+
+.orders-table th{
+    padding:16px;
+    text-align:center;
+    font-size:16px;
+}
+
+.orders-table td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    color:#444;
+}
+
+.orders-table tbody tr{
+    transition:.25s;
+}
+
+.orders-table tbody tr:hover{
+    background:#fff6f2;
+}
+
+.orders-table select{
+    padding:8px 10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    cursor:pointer;
+    outline:none;
+}
+
+.orders-table select:focus{
+    border-color:#ff6b35;
+}
+
+.delete-order{
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    background:#dc3545;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.delete-order:hover{
+    background:#bb2d3b;
+}
+
+.no-orders{
+    padding:30px;
+    font-size:20px;
+    color:#777;
+}
+
+@media(max-width:1000px){
+
+    .orders-table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .orders-page{
+        padding:15px;
+    }
+
+    .orders-page h1{
+        font-size:28px;
+    }
+
+}
