@@ -1,8 +1,11 @@
 from django.contrib import admin
-from .models import Food
+from .models import Food, Order, OrderItem
+
+admin.site.register(Food)
+admin.site.register(Order)
+admin.site.register(OrderItem)
 
 
-@admin.register(Food)
 class FoodAdmin(admin.ModelAdmin):
 
     list_display = (

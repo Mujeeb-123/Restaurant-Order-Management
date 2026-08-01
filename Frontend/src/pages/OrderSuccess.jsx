@@ -20,10 +20,10 @@ function OrderSuccess(){
     return(
         <div className="success-page">
             <h1>Order Placed Successfully!</h1>
-            <h2>{order.orderId}</h2>
+            <h2>Order #{order.id}</h2>
 
             <p>
-                Thank you, <b>{order.customer.name}</b>
+                Thank you, <b>{order.customer_name}</b>
             </p>
 
             <p>
@@ -34,7 +34,7 @@ function OrderSuccess(){
                 Estimated Delivery: <b>30 Minutes</b>
             </p>
 
-            <Link to="/Invoice" state={{order}}>
+            <Link to="/invoice" state={{order}}>
                 <button>
                     View Invoice
                 </button>

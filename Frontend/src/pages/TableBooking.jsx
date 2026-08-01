@@ -1,5 +1,4 @@
-import { useState, useContext } from "react";
-import { ReservationContext } from "../context/ReservationContext";
+import { useState } from "react";
 import "./TableBooking.css";
 
 function TableBooking(){
@@ -12,11 +11,10 @@ function TableBooking(){
     const [request, setRequest] = useState("");
     const [error, setError] = useState("");
 
-    const { addReservation } = useContext(ReservationContext);
 
     //Handle Submit
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
         e.preventDefault();
 
         if (!name || !email || !phone || !date || !time) {
@@ -49,38 +47,79 @@ function TableBooking(){
         const bookingId =
         `TB-${new Date().toISOString().slice(0,10).replaceAll("-","")}-${Math.floor(10000 + Math.random()*90000)}`;
 
-        console.log("Booking Successful");
+        const reservationData = {
 
-        
-    
+            name,
 
-            const booking = {
+            email,
 
-                id: Date.now(),
+            phone,
 
-                bookingId,
+            date,
 
-                customer: {
-                    name,
-                    email,
-                    phone
-                },
+            time,
 
-                date,
+            guests: Number(guests),
 
-                time,
+            special_request: request,
 
-                guests,
+            status: "Pending"
 
-                request,
+        };
 
-                bookedAt: new Date().toLocaleString()
-            };
+        try {
 
-            console.log(booking);
+            const response = await fetch(
+
+                "http://127.0.0.1:8000/api/reservations/",
+
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(reservationData)
+
+                }
+
+            );
+
+            if (!response.ok) {
+
+                const errorData = await response.json();
+
+                console.log(errorData);
+
+                setError("Reservation failed.");
+
+                return;
+
+            }
+
+            alert("Table Reserved Successfully!");
+
+            setName("");
+            setEmail("");
+            setPhone("");
+            setDate("");
+            setTime("");
+            setGuests("2");
+            setRequest("");
+
+        }
+        catch (error) {
+
+            console.error(error);
+
+            setError("Server Error");
+
+        }
+
             addReservation(booking);
 
-            console.log("Reservation Added:", booking);
 
             setName("");
             setEmail("");

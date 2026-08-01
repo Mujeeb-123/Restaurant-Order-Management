@@ -6,12 +6,20 @@ import { ReservationContext } from "../context/ReservationContext";
 import { OrderContext } from "../context/OrderContext";
 
 import "./AdminDashboard.css";
-// import food from "../assets/images/foodmanage.webp";
-// import reservation from "../assets/images/table.jpeg";
-// import order from "../assets/images/order.jpeg";
+import { useNavigate } from "react-router-dom";
+
 
 function AdminDashboard() {
 
+    const navigate = useNavigate();
+
+    function handleLogout() {
+
+        localStorage.removeItem("access");
+        localStorage.removeItem("refresh");
+
+        navigate("/admin");
+    }
     const { foods } = useContext(FoodContext);
 
     const { reservations } = useContext(ReservationContext);
@@ -34,7 +42,17 @@ function AdminDashboard() {
 
     <div className="admin-dashboard">
 
+        <div className="dashboard-header">
+
         <h1>Admin Dashboard</h1>
+
+        <button
+            className="logout-btn"
+            onClick={handleLogout}
+        >
+            Logout
+        </button>
+        </div>
 
         {/* Statistics */}
 

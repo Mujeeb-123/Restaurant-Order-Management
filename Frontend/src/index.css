@@ -50,9 +50,14 @@
   }
 }
 
-body {
-  margin: 0;
+body{
+    background: linear-gradient(
+        180deg,
+        #fffdf7 0%,
+        #f3e7cf 100%
+    );
 }
+
 
 #root {
   width: 1126px;

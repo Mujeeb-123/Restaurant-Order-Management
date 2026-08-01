@@ -15,6 +15,7 @@ import ReservationManagement from "./pages/ReservationManagement";
 import OrderManagement from "./pages/OrderManagement";
 import Footer from "./components/Footer";
 import Contact from "./pages/Contact";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -32,10 +33,33 @@ function App() {
         <Route path="/book-table" element={<TableBooking />} />
 
         <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        <Route path="/admin/foods" element={<ManageFoods />} />
-        <Route path="/admin/reservations" element={<ReservationManagement />} />
-        <Route path="/admin/orders" element={<OrderManagement />} />
+        <Route path="/admin/dashboard"
+        element={
+                <ProtectedRoute>
+                    <AdminDashboard />
+                </ProtectedRoute>
+            }
+        />
+        <Route
+        path="/admin/foods"
+        element={
+            <ProtectedRoute>
+                <ManageFoods />
+            </ProtectedRoute>
+        } />
+
+        <Route path="/admin/reservations" element={
+            <ProtectedRoute>
+          <ReservationManagement />
+          </ProtectedRoute>
+        }/>
+
+        <Route path="/admin/orders" element={
+          <ProtectedRoute>
+          <OrderManagement />
+          </ProtectedRoute>
+        } />
+        
         <Route path="/contact" element={<Contact />} />
       </Routes>
 

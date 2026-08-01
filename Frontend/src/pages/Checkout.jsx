@@ -44,7 +44,7 @@ function Checkout() {
     
     
 
-    function handleSubmit(e) {
+    async function handleSubmit(e) {
 
     e.preventDefault();
 
@@ -77,37 +77,61 @@ function Checkout() {
     const orderId =
   `FDH-${new Date().toISOString().slice(0,10).replaceAll("-","")}-${Math.floor(10000 + Math.random()*90000)}`;
 
-    const order = {
+    const orderData = {
 
-        orderId,
+        customer_name: name,
 
-        customer: {
-            name,
-            email,
-            phone,
-            address,
-            payment
-        },
+        phone,
 
-        items: cart,
+        address,
+
+        payment_method: payment,
 
         total,
 
-        date: new Date().toLocaleString(),
+        items: cart.map(item => ({
 
-        status: "Pending"
+            food: item.id,
 
+            quantity: item.quantity,
+
+            price: item.price
+
+        }))
     };
 
-    addOrder(order);
+    try {
 
-    clearCart();
+        const response = await fetch(
+            "http://127.0.0.1:8000/api/orders/",
+            {
+                method: "POST",
 
-  navigate("/success", {
-      state: {
-          order
-      }
-  });
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(orderData)
+            }
+        );
+
+        const savedOrder = await response.json();
+
+        clearCart();
+
+        navigate("/success", {
+            state: {
+                order: savedOrder
+            }
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        setError("Failed to place order.");
+
+    }
   }
  
   return (

@@ -48,7 +48,7 @@ function Contact() {
 
                     </a>
 
-                    <a href="mailto:foodhub@gmail.com">
+                    <a href="mailto:restaurant@gmail.com">
 
                         <FaEnvelope />
 

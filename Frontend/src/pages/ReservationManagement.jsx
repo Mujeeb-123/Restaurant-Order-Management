@@ -1,29 +1,76 @@
-import { useContext, useState } from "react";
-import { ReservationContext } from "../context/ReservationContext";
+import { useEffect, useState } from "react";
 import "./ReservationManagement.css";
 
 function ReservationManagement() {
 
-    const { reservations, cancelReservation } = useContext(ReservationContext);
-
+    const [reservations, setReservations] = useState([]);
     const [search, setSearch] = useState("");
+    useEffect(() => {
+
+        fetch("http://127.0.0.1:8000/api/reservations/")
+            .then(res => res.json())
+            .then(data => {
+                setReservations(data);
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    }, []);
 
     const filteredReservations = reservations.filter((booking) =>
-        booking.customer.name
+        booking.name
             .toLowerCase()
             .includes(search.toLowerCase())
     );
 
-    function handleCancel(id) {
+    async function handleCancel(booking) {
 
-        const confirmCancel = window.confirm(
-            "Are you sure you want to cancel this reservation?"
+        if (!window.confirm("Cancel this reservation?"))
+            return;
+        const response = await fetch(
+            `http://127.0.0.1:8000/api/reservations/${booking.id}/`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: "Cancelled"
+                })
+            }
         );
+        const updatedReservation = await response.json();
+        setReservations(
+            reservations.map(r =>
+                r.id === updatedReservation.id
+                    ? updatedReservation
+                    : r
+            )
+        );
+    }
 
-        if (confirmCancel) {
-            cancelReservation(id);
-        }
-
+    async function updateReservationStatus(booking, status) {
+        const response = await fetch(
+            `http://127.0.0.1:8000/api/reservations/${booking.id}/`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status
+                })
+            }
+        );
+        const updatedReservation = await response.json();
+        setReservations(
+            reservations.map(r =>
+                r.id === updatedReservation.id
+                    ? updatedReservation
+                    : r
+            )
+        );
     }
 
     return (
@@ -64,28 +111,23 @@ function ReservationManagement() {
                             <div className="reservation-header">
 
                                 <h2>
-                                    {booking.customer.name}
+                                    {booking.name}
                                 </h2>
 
-                                <span className="status confirmed">
-                                    Confirmed
-                                </span>
+                               <span className={`status ${booking.status.toLowerCase()}`}>
+                                    {booking.status}
+                               </span>
 
                             </div>
 
                             <p>
-                                <strong>Booking ID :</strong>{" "}
-                                {booking.bookingId}
-                            </p>
-
-                            <p>
                                 <strong>Email :</strong>{" "}
-                                {booking.customer.email}
+                                {booking.email}
                             </p>
 
                             <p>
                                 <strong>Phone :</strong>{" "}
-                                {booking.customer.phone}
+                                {booking.phone}
                             </p>
 
                             <p>
@@ -105,17 +147,36 @@ function ReservationManagement() {
 
                             <p>
                                 <strong>Special Request :</strong>{" "}
-                                {booking.request || "None"}
+                                {booking.special_request || "None"}
                             </p>
 
-                            <button
-                                className="cancel-btn"
-                                onClick={() =>
-                                    handleCancel(booking.id)
-                                }
-                            >
-                                Cancel Reservation
-                            </button>
+                            <div className="reservation-actions">
+
+                                <button
+                                    className="confirm-btn"
+                                    onClick={() =>
+                                        updateReservationStatus(
+                                            booking,
+                                            "Confirmed"
+                                        )
+                                    }
+                                >
+                                    Confirm
+                                </button>
+
+                                <button
+                                    className="cancel-btn"
+                                    onClick={() =>
+                                        updateReservationStatus(
+                                            booking,
+                                            "Cancelled"
+                                        )
+                                    }
+                                >
+                                    Cancel
+                                </button>
+
+                            </div>
 
                         </div>
 

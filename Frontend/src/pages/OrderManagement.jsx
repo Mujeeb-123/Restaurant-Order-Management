@@ -1,32 +1,83 @@
-import { useContext, useState } from "react";
-import { OrderContext } from "../context/OrderContext";
 import "./OrderManagement.css";
+import { useEffect, useState } from "react";
 
 function OrderManagement() {
+    const [orders, setOrders] = useState([]);
 
-    const {
-        orders,
-        updateOrderStatus,
-        deleteOrder
-    } = useContext(OrderContext);
+    useEffect(() => {
+
+        fetch("http://127.0.0.1:8000/api/orders/")
+            .then(res => res.json())
+            .then(data => {
+                setOrders(data);
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    }, []);
 
     const [search, setSearch] = useState("");
 
-    const filteredOrders = orders.filter((order) =>
-        order.customer.name
+    const filteredOrders = orders.filter(order =>
+        order.customer_name
             .toLowerCase()
             .includes(search.toLowerCase())
     );
 
-    function handleDelete(orderId) {
+    async function handleDelete(id) {
 
-        const confirmDelete = window.confirm(
-            "Delete this order?"
+        if (!window.confirm("Delete this order?"))
+            return;
+
+        await fetch(
+            `http://127.0.0.1:8000/api/orders/${id}/`,
+            {
+                method: "DELETE"
+            }
         );
 
-        if (confirmDelete) {
-            deleteOrder(orderId);
-        }
+        setOrders(
+            orders.filter(order => order.id !== id)
+        );
+
+    }
+
+    async function updateStatus(order, status) {
+
+        const response = await fetch(
+
+            `http://127.0.0.1:8000/api/orders/${order.id}/`,
+
+            {
+
+                method: "PATCH",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    status: status
+
+                })
+
+            }
+
+        );
+
+        const updatedOrder = await response.json();
+
+        setOrders(
+
+            orders.map(o =>
+                o.id === updatedOrder.id
+                    ? updatedOrder
+                    : o
+
+            )
+
+        );
 
     }
 
@@ -89,19 +140,19 @@ function OrderManagement() {
 
                         filteredOrders.map((order) => (
 
-                            <tr key={order.orderId}>
+                            <tr key={order.id}>
 
-                                <td>{order.orderId}</td>
+                                <td>{order.id}</td>
 
-                                <td>{order.customer.name}</td>
+                                <td>{order.customer_name}</td>
 
-                                <td>{order.customer.phone}</td>
+                                <td>{order.phone}</td>
 
                                 <td>{order.items.length}</td>
 
                                 <td>₹{order.total}</td>
 
-                                <td>{order.date}</td>
+                                <td>{new Date(order.created_at).toLocaleString()}</td>
 
                                 <td>
 
@@ -110,8 +161,8 @@ function OrderManagement() {
                                         value={order.status}
 
                                         onChange={(e) =>
-                                            updateOrderStatus(
-                                                order.orderId,
+                                            updateStatus(
+                                                order,
                                                 e.target.value
                                             )
                                         }
@@ -139,7 +190,7 @@ function OrderManagement() {
                                         className="delete-order"
 
                                         onClick={() =>
-                                            handleDelete(order.orderId)
+                                            handleDelete(order.id)
                                         }
 
                                     >

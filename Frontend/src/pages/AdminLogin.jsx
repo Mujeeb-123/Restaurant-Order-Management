@@ -10,14 +10,50 @@ function AdminLogin() {
 
     const navigate = useNavigate();
 
-    function handleLogin(e) {
+    async function handleLogin(e) { 
+
         e.preventDefault();
 
-        if (username === "admin" && password === "admin123") {
+        setError("");
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/login/",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+
+                    body: JSON.stringify({
+                        username,
+                        password,
+                    }),
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError("Invalid username or password.");
+                return;
+            }
+
+            localStorage.setItem("access", data.access);
+            localStorage.setItem("refresh", data.refresh);
+
             navigate("/admin/dashboard");
-        } else {
-            setError("Invalid username or password.");
+
+        } catch (error) {
+
+            setError("Server error.");
+
+            console.error(error);
+
         }
+
     }
 
     return (

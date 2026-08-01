@@ -18,23 +18,24 @@ function FoodCard({ food }) {
 
       <p>₹{food.price}</p>
 
-      {cartItem ? (
-        <div className="quantity-controls">
-          <button onClick={() => decreaseQuantity(food.id)}>
-            -
-          </button>
+      <div className="card-action">
+        {cartItem ? (
+            <div className="quantity-controls">
+                <button onClick={() => decreaseQuantity(food.id)}>-</button>
 
-          <span>{cartItem.quantity}</span>
+                <span>{cartItem.quantity}</span>
 
-          <button onClick={() => addToCart(food)}>
-            +
-          </button>
-        </div>
-      ) : (
-        <button onClick={() => addToCart(food)}>
-          Add to Cart
-        </button>
-      )}
+                <button onClick={() => addToCart(food)}>+</button>
+            </div>
+        ) : (
+            <button
+                className="add-cart-btn"
+                onClick={() => addToCart(food)}
+            >
+                Add to Cart
+            </button>
+        )}
+    </div>
     </div>
   );
 }

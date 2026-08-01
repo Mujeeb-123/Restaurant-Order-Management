@@ -29,17 +29,15 @@ function Invoice() {
 
             <hr />
 
-            <p><b>Order ID:</b> {order.orderId}</p>
+            <p><b>Customer:</b> {order.customer_name}</p>
 
-            <p><b>Customer:</b> {order.customer.name}</p>
+            <p><b>Phone:</b> {order.phone}</p>
 
-            <p><b>Phone:</b> {order.customer.phone}</p>
+            <p><b>Address:</b> {order.address}</p>
 
-            <p><b>Address:</b> {order.customer.address}</p>
+            <p><b>Payment:</b> {order.payment_method}</p>
 
-            <p><b>Payment:</b> {order.customer.payment}</p>
-
-            <p><b>Date:</b> {order.date}</p>
+            <p><b>Date:</b> {new Date(order.created_at).toLocaleString()}</p>
 
             <hr />
 
