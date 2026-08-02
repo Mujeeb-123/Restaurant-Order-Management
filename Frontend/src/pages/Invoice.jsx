@@ -47,11 +47,11 @@ function Invoice() {
                 order.items.map((item) => (
 
                     <div
-                        key={item.id}
+                        key={item.food}
                         className="invoice-item"
                     >
 
-                        <span>{item.name}</span>
+                        <span>{item.food_name}</span>
 
                         <span>
                             {item.quantity} × ₹{item.price}

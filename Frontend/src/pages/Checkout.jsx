@@ -117,6 +117,14 @@ function Checkout() {
 
         const savedOrder = await response.json();
 
+        console.log("Status:", response.status);
+        console.log(JSON.stringify(savedOrder, null, 2));
+
+        if (!response.ok) {
+            setError("Failed to place order.");
+            return;
+        }
+
         clearCart();
 
         navigate("/success", {

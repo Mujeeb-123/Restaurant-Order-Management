@@ -1,5 +1,6 @@
 import "./Footer.css";
 import { Link } from "react-router-dom";
+import {FaUtensils } from "react-icons/fa"
 
 import {
     FaFacebook,
@@ -16,7 +17,13 @@ function Footer() {
 
         <footer className="footer">
 
-            <h2>Restaurant</h2>
+            <div className="logo">
+
+            <FaUtensils />
+
+            <span>FoodHub</span>
+            
+            </div>
 
             <div className="footer-links">
 
@@ -41,7 +48,7 @@ function Footer() {
                 </span>
 
                 <span>
-                    <FaEnvelope /> restaurant@gmail.com
+                    <FaEnvelope /> foodhub@gmail.com
                 </span>
 
             </div>

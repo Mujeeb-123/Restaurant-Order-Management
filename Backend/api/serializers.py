@@ -9,9 +9,16 @@ class FoodSerializer(serializers.ModelSerializer):
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
+
+    food_name = serializers.CharField(
+        source="food.name",
+        read_only=True
+    )
+
     class Meta:
         model = OrderItem
         fields = "__all__"
+
         extra_kwargs = {
             "order": {"read_only": True}
         }
