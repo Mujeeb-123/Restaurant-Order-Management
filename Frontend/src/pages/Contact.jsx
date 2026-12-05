@@ -33,7 +33,7 @@ function Contact() {
                         <FaMapMarkerAlt />
 
                         <span>
-                            Hyderabad, Telangana
+                            Madanapalli, ANDHRA PRADESH
                         </span>
 
                     </a>
