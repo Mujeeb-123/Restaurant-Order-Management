@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-Myvenv/
+myvenv/
 venv/
 .venv/
 __pycache__/
