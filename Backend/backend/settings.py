@@ -84,13 +84,14 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME' : 'retaurant_db',
-        'USER':'root',
-        'PASSWORD':'Musadiq@2004',
-        'HOST':'localhost',
-        'PORT':'3306',
+        'NAME': 'retaurant_db',
+        'USER': 'root',
+        'PASSWORD': os.environ.get("DB_PASSWORD", "Musadiq@2004"),
+        'HOST': 'localhost',
+        'PORT': '3306',
     }
 }
+
 if os.environ.get("DATABASE_URL"):
     DATABASES["default"] = dj_database_url.config(
         conn_max_age=600
